@@ -1,0 +1,14 @@
+#include <stdio.h>
+
+int main()
+{
+    int a = 100;
+    int *p = &a;
+    int **q = &p;
+
+    printf("Value = %d\n", a);
+    printf("Using pointer = %d\n", *p);
+    printf("Using double pointer = %d", **q);
+
+    return 0;
+}
