@@ -1,0 +1,32 @@
+#include <stdio.h>
+
+int main()
+{
+    char str[100], temp;
+    char *start, *end;
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+
+    start = str;
+    end = str;
+
+    while(*end != '\0' && *end != '\n')
+        end++;
+
+    end--;
+
+    while(start < end)
+    {
+        temp = *start;
+        *start = *end;
+        *end = temp;
+
+        start++;
+        end--;
+    }
+
+    printf("Reversed string = %s", str);
+
+    return 0;
+}
