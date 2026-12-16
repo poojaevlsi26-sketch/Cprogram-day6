@@ -1,0 +1,38 @@
+#include <stdio.h>
+
+struct Student
+{
+    int marks[5];
+    int total;
+    float average;
+};
+
+void calculate(struct Student *p)
+{
+    int i;
+
+    p->total = 0;
+
+    for(i = 0; i < 5; i++)
+        p->total += p->marks[i];
+
+    p->average = p->total / 5.0;
+}
+
+int main()
+{
+    struct Student s;
+    int i;
+
+    printf("Enter five subject marks:\n");
+
+    for(i = 0; i < 5; i++)
+        scanf("%d", &s.marks[i]);
+
+    calculate(&s);
+
+    printf("Total = %d\n", s.total);
+    printf("Average = %.2f", s.average);
+
+    return 0;
+}
