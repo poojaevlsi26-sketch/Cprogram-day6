@@ -1,0 +1,43 @@
+#include <stdio.h>
+#include <ctype.h>
+
+int main()
+{
+    char str[200], *p;
+    int v = 0, c = 0, d = 0, s = 0, sp = 0;
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+
+    p = str;
+
+    while(*p != '\0' && *p != '\n')
+    {
+        if(isalpha((unsigned char)*p))
+        {
+            char ch = tolower((unsigned char)*p);
+
+            if(ch=='a' || ch=='e' || ch=='i' ||
+               ch=='o' || ch=='u')
+                v++;
+            else
+                c++;
+        }
+        else if(isdigit((unsigned char)*p))
+            d++;
+        else if(*p == ' ')
+            s++;
+        else
+            sp++;
+
+        p++;
+    }
+
+    printf("Vowels = %d\n", v);
+    printf("Consonants = %d\n", c);
+    printf("Digits = %d\n", d);
+    printf("Spaces = %d\n", s);
+    printf("Special characters = %d", sp);
+
+    return 0;
+}
